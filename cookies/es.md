@@ -4,7 +4,7 @@ description: Qué mide este sitio si estás de acuerdo, con qué herramienta, du
 slug: cookies
 date: 2026-12-30
 ---
-Este sitio solo usa Google Analytics si lo aceptas. Hasta entonces no se carga nada de Google ni se guarda ninguna cookie de medición. Rechazarlo no cambia nada de lo que puedes leer o hacer aquí.
+Este sitio solo usa Google Analytics si lo aceptas. Hasta entonces no se mide tu visita ni se guarda ninguna cookie de medición. El archivo de la etiqueta de Google sí se carga con cada página, desactivado: como con cualquier archivo, Google recibe los datos técnicos de esa petición, como tu dirección IP y el tipo de navegador. Rechazarlo no cambia nada de lo que puedes leer o hacer aquí.
 
 {{choice}}
 

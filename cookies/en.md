@@ -4,7 +4,7 @@ description: What this site measures if you agree, with which tool, for how long
 slug: cookies
 date: 2026-12-30
 ---
-This site uses Google Analytics only if you accept it. Until you do, nothing is loaded from Google and no measuring cookie is set. Refusing changes nothing about what you can read or do here.
+This site uses Google Analytics only if you accept it. Until you do, your visit is not measured and no measuring cookie is set. Google's tag file is still loaded with each page, switched off: as with any file, Google receives the technical details of that request, such as your IP address and browser type. Refusing changes nothing about what you can read or do here.
 
 {{choice}}
 

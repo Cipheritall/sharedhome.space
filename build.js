@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from './vendor/marked.esm.js';
-import { SITE, APP, NAME, CONTACT, OPERATOR, GTM, JOBS } from './config.js';
+import { SITE, APP, NAME, CONTACT, OPERATOR, GTM, GA, JOBS } from './config.js';
 import { cards, fill } from './cards.js';
 import en from './lang/en.js';
 import fr from './lang/fr.js';
@@ -12,6 +12,16 @@ import es from './lang/es.js';
 const LANGS = [en, fr, es];
 const here = import.meta.dirname, out = path.resolve(here, process.env.OUT || 'dist');
 const PREVIEW = !!process.env.PREVIEW; // relative links, so the pages open from any folder
+// Google's tag, on every page so that Google can find it. Until the visitor accepts, consent is denied and
+// Analytics is switched off (ga-disable), so it sets no cookie and sends no visit. static/site.js asks.
+const TAG = PREVIEW ? '' : `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(()=>{let ok=false;try{const c=JSON.parse(localStorage.getItem('cookie-choice'));ok=c.ok==='yes'&&Date.now()-c.at<182*864e5&&location.hostname.replace(/^www\\./,'')==='${new URL(SITE).host.replace(/^www\./, '')}'}catch{}
+window.counting=ok;window['ga-disable-${GA}']=!ok;
+gtag('consent','default',{analytics_storage:ok?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false})})();
+gtag('js',new Date());</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM}"></script>
+`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/<[^>]+>|&[^;]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const ld = o => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
@@ -88,7 +98,7 @@ function page(L, { urls, title, description, image = 'house', type = 'website', 
   const tongues = LANGS.map(o => `<a href="${urls[o.code] || o.base}" hreflang="${o.code}" lang="${o.code}"${o === L ? ' aria-current="true"' : ''}>${o.name}</a>`).join('');
   return tidyPage(L, `<!DOCTYPE html>
 <html lang="${L.code}"><head><meta charset="utf-8">
-<title>${esc(title)}</title>
+${TAG}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${PREVIEW ? `<meta name="claude:search" content="${esc(description)}">\n` : ''}<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2b2e3e">
@@ -111,7 +121,7 @@ ${head}</head><body class="${cls}">
 <nav aria-label="${F.site}"><h2>${F.site}</h2><a href="${home}blog/">${N.blog}</a><a href="${careers}">${N.careers}</a><a href="${L.base}feed.xml">${F.feed}</a></nav></div>
 <div class="w base"><p>© ${new Date().getFullYear()} ${NAME}. ${F.quiet} <button type="button" data-cookies>${L.cookies.choice}</button></p><nav class="tongues" aria-label="${F.languages}">${tongues}</nav></div>
 <svg class="big-name" viewBox="126 14 387 44" aria-hidden="true"><path d="${LETTERS}"/></svg></footer>
-<section class="ask" id="ask" aria-labelledby="ask-h" data-gtm="${GTM}" data-host="${new URL(SITE).host}" hidden><h2 id="ask-h" tabindex="-1">${L.cookies.h}</h2><p>${L.cookies.text} <a href="${COOKIES[L.code].url}">${L.cookies.more}</a></p><div><button type="button" data-ok="no">${L.cookies.no}</button><button type="button" data-ok="yes">${L.cookies.yes}</button></div></section>
+<section class="ask" id="ask" aria-labelledby="ask-h" data-host="${new URL(SITE).host}" hidden><h2 id="ask-h" tabindex="-1">${L.cookies.h}</h2><p>${L.cookies.text} <a href="${COOKIES[L.code].url}">${L.cookies.more}</a></p><div><button type="button" data-ok="no">${L.cookies.no}</button><button type="button" data-ok="yes">${L.cookies.yes}</button></div></section>
 <script src="/site.js" defer></script>${scripts}</body></html>`);
 }
 const teaser = (p, h = 'h3') => `<article class="teaser"><a href="${p.url}">${pic(p.image, '', '(max-width:700px) 100vw, 380px')}<${h}>${esc(p.title)}</${h}></a><p>${esc(p.description)}</p></article>`;

@@ -4,7 +4,7 @@ description: Ce que ce site mesure si vous êtes d’accord, avec quel outil, pe
 slug: cookies
 date: 2026-12-30
 ---
-Ce site n’utilise Google Analytics que si vous l’acceptez. Tant que vous n’avez pas accepté, rien n’est chargé depuis Google et aucun cookie de mesure n’est déposé. Refuser ne change rien à ce que vous pouvez lire ou faire ici.
+Ce site n’utilise Google Analytics que si vous l’acceptez. Tant que vous n’avez pas accepté, votre visite n’est pas mesurée et aucun cookie de mesure n’est déposé. Le fichier de la balise Google est tout de même chargé avec chaque page, désactivé : comme pour tout fichier, Google reçoit les données techniques de cette demande, comme votre adresse IP et le type de navigateur. Refuser ne change rien à ce que vous pouvez lire ou faire ici.
 
 {{choice}}
 
