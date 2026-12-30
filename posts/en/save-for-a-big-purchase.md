@@ -3,7 +3,7 @@ title: How to save for a big purchase together
 description: Work out the monthly amount, split it fairly and stay on track. A simple plan for couples saving for a sofa, a trip or a deposit.
 date: 2026-12-30
 image: library
-alt: Two glass columns filling with gold in the library of the Shared Home house
+alt: Adeline and Nathan in the library, beside two glass columns filling with gold
 related: split-expenses-different-incomes, weekly-check-in
 ---
 Saving as a couple goes wrong in ordinary ways. The goal is vague, one of you thinks it's further along than it is, or the money gets used for the boiler. A plan you can write on a napkin fixes most of that.

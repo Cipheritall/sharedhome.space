@@ -4,7 +4,7 @@ title: Cómo dividir los gastos en pareja cuando no ganáis lo mismo
 description: Tres formas justas de repartir los gastos de casa con ingresos distintos, una calculadora para compararlas y qué hacer con los gastos puntuales.
 date: 2026-12-30
 image: study
-alt: Una balanza de latón sobre un escritorio en la casa de Shared Home
+alt: Adeline y Nathan a ambos lados de un escritorio con una gran balanza de latón
 related: save-for-a-big-purchase, weekly-check-in
 ---
 Cuando los dos ganáis más o menos lo mismo, dividir los gastos a la mitad es sencillo y nadie vuelve a pensar en ello. Cuando uno gana mucho más, pagar a medias puede dejar a uno con holgura y al otro casi sin nada después del alquiler.

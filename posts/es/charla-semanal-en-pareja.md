@@ -4,7 +4,7 @@ title: "La charla semanal en pareja: un guion y 20 preguntas"
 description: Un guion sencillo para poneros al día en diez minutos cada semana, 20 preguntas para elegir y qué hacer cuando acaba en discusión.
 date: 2026-12-30
 image: fireside
-alt: Dos sillones frente a una chimenea encendida en la casa de Shared Home
+alt: Adeline y Nathan charlan en dos sillones junto a una chimenea encendida
 related: mental-load, split-chores-fairly
 ---
 La charla semanal es una conversación corta, a una hora fija, sobre cómo ha ido la semana y cómo viene la siguiente. Su mayor utilidad es que las cosas pequeñas se dicen mientras todavía son pequeñas.

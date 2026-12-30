@@ -4,7 +4,7 @@ title: "Le bilan hebdomadaire du couple : un déroulé et 20 questions"
 description: Un déroulé simple pour faire le point en dix minutes chaque semaine, 20 questions au choix, et que faire quand la discussion tourne à la dispute.
 date: 2026-12-30
 image: fireside
-alt: Deux fauteuils face à une cheminée allumée dans la maison Shared Home
+alt: Adeline et Nathan discutent dans deux fauteuils, près d’une cheminée allumée
 related: mental-load, split-chores-fairly
 ---
 Le bilan hebdomadaire est une courte conversation, à heure fixe, sur la semaine passée et sur celle qui vient. Son principal intérêt : les petites choses se disent tant qu’elles sont encore petites.

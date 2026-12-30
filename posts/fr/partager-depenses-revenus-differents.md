@@ -4,7 +4,7 @@ title: Partager les dépenses quand on ne gagne pas la même chose
 description: Trois façons justes de partager les frais du foyer avec des revenus différents, un calculateur pour les comparer, et que faire des dépenses ponctuelles.
 date: 2026-12-30
 image: study
-alt: Une balance en laiton sur un bureau, dans la maison Shared Home
+alt: Adeline et Nathan de part et d’autre d’un bureau où se trouve une grande balance en laiton
 related: save-for-a-big-purchase, weekly-check-in
 ---
 Quand deux personnes gagnent à peu près pareil, tout diviser par deux est simple et on n’y pense plus. Quand l’une gagne nettement plus, la moitié chacun peut laisser l’une à l’aise et l’autre presque sans rien une fois le loyer payé.

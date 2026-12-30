@@ -3,7 +3,7 @@ title: How to split expenses when you earn different amounts
 description: Three fair ways to share household costs on unequal incomes, a calculator that compares them, and what to do with one-off costs.
 date: 2026-12-30
 image: study
-alt: Brass scales on a desk in the study of the Shared Home house
+alt: Adeline and Nathan on either side of a desk with large brass scales
 related: save-for-a-big-purchase, weekly-check-in
 ---
 When two people earn about the same, splitting costs in half is simple and nobody thinks about it again. When one earns much more, half each can leave one partner with plenty and the other with almost nothing after rent.

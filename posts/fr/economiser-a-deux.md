@@ -4,7 +4,7 @@ title: Économiser à deux pour un grand achat
 description: Trouver le montant mensuel, le partager justement et tenir le cap. Un plan simple pour les couples qui économisent pour un canapé, un voyage ou un apport.
 date: 2026-12-30
 image: library
-alt: Deux colonnes de verre qui se remplissent d’or dans la bibliothèque de la maison Shared Home
+alt: Adeline et Nathan dans la bibliothèque, près de deux colonnes de verre qui se remplissent d’or
 related: split-expenses-different-incomes, weekly-check-in
 ---
 Économiser à deux échoue pour des raisons très ordinaires. L’objectif est flou, l’un croit qu’on en est plus loin que la réalité, ou l’argent part dans la chaudière. Un plan qui tient sur un coin de nappe règle l’essentiel.

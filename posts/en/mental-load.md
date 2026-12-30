@@ -3,7 +3,7 @@ title: What the mental load is, and how to share it
 description: The mental load is the noticing, planning and checking behind every chore. How to make it visible at home and hand over whole jobs, not tasks.
 date: 2026-12-30
 image: kitchen
-alt: The kitchen of the Shared Home house, with the table laid for two
+alt: Adeline and Nathan behind the kitchen island, with the table laid for two
 related: split-chores-fairly, weekly-check-in
 ---
 "You should have asked." If that sentence has been said in your home, you've already met the mental load. One person would have helped, gladly. The other was tired of being the one who knew what to ask for.

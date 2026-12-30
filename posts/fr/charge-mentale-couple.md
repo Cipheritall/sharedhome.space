@@ -4,7 +4,7 @@ title: "La charge mentale : ce que c’est, et comment la partager"
 description: La charge mentale, c’est remarquer, prévoir et vérifier derrière chaque tâche. Comment la rendre visible et confier des domaines entiers, pas des tâches.
 date: 2026-12-30
 image: kitchen
-alt: La cuisine de la maison Shared Home, avec la table mise pour deux
+alt: Adeline et Nathan derrière l’îlot de la cuisine, avec la table mise pour deux
 related: split-chores-fairly, weekly-check-in
 ---
 « Il fallait demander. » Si cette phrase a déjà été prononcée chez vous, vous connaissez la charge mentale. L’un aurait aidé, avec plaisir. L’autre était fatigué d’être celui qui sait quoi demander.

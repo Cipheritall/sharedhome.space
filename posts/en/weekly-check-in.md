@@ -3,7 +3,7 @@ title: "The weekly check-in for couples: an agenda and 20 questions"
 description: A simple agenda for a ten-minute weekly check-in with your partner, 20 questions to choose from, and what to do when it turns into an argument.
 date: 2026-12-30
 image: fireside
-alt: Two armchairs facing a lit fireplace in the Shared Home house
+alt: Adeline and Nathan talking in two armchairs by a lit fireplace
 related: mental-load, split-chores-fairly
 ---
 A weekly check-in is a short conversation at a fixed time about how the week went and what the next one looks like. Its main use is that small things get said while they're still small.

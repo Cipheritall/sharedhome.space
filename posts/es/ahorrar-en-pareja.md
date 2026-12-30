@@ -4,7 +4,7 @@ title: Cómo ahorrar en pareja para una compra grande
 description: Calculad cuánto apartar al mes, repartidlo bien y no os desviéis. Un plan sencillo para parejas que ahorran para un sofá, un viaje o una entrada.
 date: 2026-12-30
 image: library
-alt: Dos columnas de cristal que se llenan de oro en la biblioteca de la casa de Shared Home
+alt: Adeline y Nathan en la biblioteca, junto a dos columnas de cristal que se llenan de oro
 related: split-expenses-different-incomes, weekly-check-in
 ---
 Ahorrar en pareja sale mal por motivos muy corrientes. La meta es vaga, uno cree que va más avanzada de lo que va, o el dinero acaba en la caldera. Un plan que quepa en una servilleta arregla casi todo eso.

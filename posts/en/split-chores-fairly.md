@@ -3,7 +3,7 @@ title: How to split chores fairly as a couple
 description: A fair split rarely means 50/50. A five-step method for dividing housework by time, effort and dislike, with a worked example you can copy.
 date: 2026-12-30
 image: living-room
-alt: The living room of the Shared Home house at night, with lamps lit for finished chores
+alt: Adeline and Nathan raising a glass in the living room at night, with lamps lit for finished chores
 related: chore-list-for-couples, mental-load
 ---
 Most couples try to split chores by counting them. Five for you, five for me. It falls apart within a month, because cleaning the oven and watering one plant both count as one.

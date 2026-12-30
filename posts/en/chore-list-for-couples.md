@@ -3,7 +3,7 @@ title: "The chore list for couples: daily, weekly, monthly and yearly"
 description: A complete household chore list for two people, sorted by how often each job comes up, with the invisible jobs most lists leave out.
 date: 2026-12-30
 image: pantry
-alt: The pantry of the Shared Home house, with paper bags ready on the table
+alt: Adeline and Nathan in the pantry, with paper bags ready on the table
 related: split-chores-fairly, mental-load
 ---
 This list is meant to be cut down. Read through it together, cross out what doesn't apply, and change how often you do the rest. A flat with no garden and two people who eat out often might keep 25 jobs. A house with a dog will keep more.

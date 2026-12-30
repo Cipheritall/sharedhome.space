@@ -180,8 +180,8 @@ function careers(L) {
   const C = L.careers, mail = t => `<a class="btn big" href="mailto:${esc(CONTACT)}">${t}</a>`;
   const roles = JOBS.map(j => j[L.code] || j.en).map(j => `<li><h3>${esc(j.title)}</h3><p class="place">${esc(j.place)}</p><p>${esc(j.text)}</p>${CONTACT ? mail(C.apply) : ''}</li>`).join('');
   return page(L, {
-    urls: CAREERS, cls: 'careers', title: `${C.title} | ${NAME}`, description: C.description, image: 'study',
-    body: `<section class="desk"><div class="w"><h1>${C.h1}</h1><p>${C.sub}</p></div>${pic('study', '', '100vw', 'fetchpriority="high"')}</section>
+    urls: CAREERS, cls: 'careers', title: `${C.title} | ${NAME}`, description: C.description, image: 'desk',
+    body: `<section class="desk"><div class="w"><h1>${C.h1}</h1><p>${C.sub}</p></div>${pic('desk', '', '100vw', 'fetchpriority="high"')}</section>
 <section class="w roles"><h2>${C.roles}</h2><div>${roles ? `<ul>${roles}</ul>` : `<h3>${C.none}</h3><p>${C.noneText}</p>`}${CONTACT && !roles ? `<p>${C.write}</p>${mail(C.mail)}` : ''}</div></section>
 <section class="work"><div class="w"><h2>${C.work}</h2><dl>${C.points.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><a class="btn big" href="${HOUSE[L.code]}">${C.see}</a></div></section>`,
   });

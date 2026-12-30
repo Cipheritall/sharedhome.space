@@ -4,7 +4,7 @@ title: Répartir les tâches ménagères équitablement dans le couple
 description: Un partage juste est rarement un 50/50. Une méthode en cinq étapes, selon le temps, l’effort et les goûts de chacun, avec un exemple à copier.
 date: 2026-12-30
 image: living-room
-alt: Le salon de la maison Shared Home la nuit, avec une lampe allumée par tâche terminée
+alt: Adeline et Nathan trinquent dans le salon, la nuit, avec une lampe allumée par tâche terminée
 related: chore-list-for-couples, mental-load
 ---
 La plupart des couples répartissent les tâches en les comptant. Cinq pour toi, cinq pour moi. Au bout d’un mois, ça ne tient plus, parce que nettoyer le four et arroser une plante comptent chacun pour une tâche.

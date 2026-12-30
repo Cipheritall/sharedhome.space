@@ -4,7 +4,7 @@ title: "Liste des tâches ménagères à deux : jour, semaine, mois, année"
 description: Une liste complète des tâches ménagères pour deux, classée par fréquence, avec les tâches invisibles que la plupart des listes oublient.
 date: 2026-12-30
 image: pantry
-alt: Le cellier de la maison Shared Home, avec des sacs de courses prêts sur la table
+alt: Adeline et Nathan dans le cellier, avec des sacs de courses prêts sur la table
 related: split-chores-fairly, mental-load
 ---
 Cette liste est faite pour être raccourcie. Lisez-la ensemble, barrez ce qui ne vous concerne pas et changez la fréquence du reste. Un appartement sans jardin, avec deux personnes qui dînent souvent dehors, en gardera peut-être 25. Une maison avec un chien, davantage.

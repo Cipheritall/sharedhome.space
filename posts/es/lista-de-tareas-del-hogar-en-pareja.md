@@ -4,7 +4,7 @@ title: "Lista de tareas del hogar en pareja: diarias, semanales y más"
 description: Una lista completa de tareas de casa para dos, ordenada por frecuencia, con las tareas invisibles que casi todas las listas olvidan.
 date: 2026-12-30
 image: pantry
-alt: La despensa de la casa de Shared Home, con bolsas de papel preparadas sobre la mesa
+alt: Adeline y Nathan en la despensa, con bolsas de papel preparadas sobre la mesa
 related: split-chores-fairly, mental-load
 ---
 Esta lista está pensada para recortarla. Leedla juntos, tachad lo que no os afecta y cambiad la frecuencia del resto. Un piso sin jardín y dos personas que cenan fuera a menudo quizá se queden con 25 tareas. Una casa con perro, con más.

@@ -4,7 +4,7 @@ title: Cómo repartir las tareas del hogar de forma justa en pareja
 description: Un reparto justo rara vez es un 50/50. Un método en cinco pasos según el tiempo, el esfuerzo y lo que menos os gusta, con un ejemplo para copiar.
 date: 2026-12-30
 image: living-room
-alt: El salón de la casa de Shared Home de noche, con una lámpara encendida por cada tarea hecha
+alt: Adeline y Nathan brindan en el salón de noche, con una lámpara encendida por cada tarea hecha
 related: chore-list-for-couples, mental-load
 ---
 Casi todas las parejas intentan repartir las tareas contándolas. Cinco para ti, cinco para mí. En un mes se viene abajo, porque limpiar el horno y regar una planta cuentan lo mismo.

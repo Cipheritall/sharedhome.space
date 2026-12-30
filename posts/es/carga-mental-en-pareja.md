@@ -4,7 +4,7 @@ title: "La carga mental: qué es y cómo compartirla"
 description: La carga mental es darse cuenta, planificar y comprobar detrás de cada tarea. Cómo hacerla visible en casa y ceder áreas enteras, no tareas sueltas.
 date: 2026-12-30
 image: kitchen
-alt: La cocina de la casa de Shared Home, con la mesa puesta para dos
+alt: Adeline y Nathan detrás de la isla de la cocina, con la mesa puesta para dos
 related: split-chores-fairly, weekly-check-in
 ---
 «Habérmelo pedido». Si esa frase se ha dicho en vuestra casa, ya conocéis la carga mental. Uno habría ayudado, y con gusto. El otro estaba cansado de ser quien sabe qué hay que pedir.
