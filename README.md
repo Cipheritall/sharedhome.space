@@ -66,7 +66,8 @@ The site is its own Vercel project, separate from the app's.
 
 - `config.js`: addresses, the name, the contact email and open roles
 - `lang/`: every word that isn't an article
-- `cards.js`: the demos on the home page. `static/home.js` makes them work, `static/home.css` styles them
+- `cards.js`: the demos under the 3D house. `static/demo.js` makes them work, `static/home.css` styles them
+- The 3D house has its own page (`/house/`, `/fr/maison/`, `/es/casa/`). Keep it off the home page: it blocks a phone for seconds. The home page shows a picture
 - `static/house/`: the small 3D house from the app's Today screen, copied from `../our-week/src` when that repository is next to this one. Otherwise the copy here is used. Without WebGL the page shows a picture instead
 - `posts/`: the articles
 - `static/`: styles, script, pictures and fonts (both fonts are under the SIL Open Font License)

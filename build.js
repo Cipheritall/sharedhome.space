@@ -103,7 +103,7 @@ ${index ? `<link rel="canonical" href="${full}">\n${LANGS.filter(o => urls[o.cod
 <link rel="stylesheet" href="/site.css">
 ${head}</head><body class="${cls}">
 <a class="skip" href="#main">${N.skip}</a>
-<header class="top"><div class="w"><a class="logo" href="${home}" aria-label="${NAME}">${LOGO}</a><nav aria-label="${N.main}"><a class="wide" href="${home}#chores">${N.try}</a><a class="wide" href="${home}blog/">${N.blog}</a>${tools.replace('LABEL', N.light)}<details class="menu"><summary aria-label="${N.menu}"><span>${L.code.toUpperCase()}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="down" d="m7 10 5 5 5-5"/></svg></summary><div><p class="small"><a href="${home}#chores">${N.try}</a><a href="${home}blog/">${N.blog}</a><a href="${careers}">${N.careers}</a></p><p>${tongues}</p></div></details><a class="btn" href="${APP}">${N.open}</a></nav></div></header>
+<header class="top"><div class="w"><a class="logo" href="${home}" aria-label="${NAME}">${LOGO}</a><nav aria-label="${N.main}"><a class="wide" href="${home}${L.house.slug}/">${N.try}</a><a class="wide" href="${home}blog/">${N.blog}</a>${tools.replace('LABEL', N.light)}<details class="menu"><summary aria-label="${N.menu}"><span>${L.code.toUpperCase()}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="down" d="m7 10 5 5 5-5"/></svg></summary><div><p class="small"><a href="${home}${L.house.slug}/">${N.try}</a><a href="${home}blog/">${N.blog}</a><a href="${careers}">${N.careers}</a></p><p>${tongues}</p></div></details><a class="btn" href="${APP}">${N.open}</a></nav></div></header>
 <main id="main">${body}</main>
 <footer><div class="w cols4"><div class="brand"><a class="logo" href="${home}" aria-label="${NAME}">${LOGO}</a><p>${F.line}</p><a class="btn" href="${APP}">${N.open}</a></div>
 <nav class="guides" aria-label="${F.guides}"><h2>${F.guides}</h2>${POSTS[L.code].map(p => `<a href="${p.url}">${esc(p.title)}</a>`).join('')}</nav>
@@ -118,23 +118,36 @@ const teaser = (p, h = 'h3') => `<article class="teaser"><a href="${p.url}">${pi
 const cta = L => `<section class="end"><div class="w"><h2>${L.home.last}</h2><p>${L.home.lastText}</p><a class="btn big" href="${APP}">${L.nav.open}</a></div></section>`;
 
 // ---- pages ----
-const HOME = everywhere(L => L.base), BLOG = everywhere(L => `${L.base}blog/`), CAREERS = everywhere(L => `${L.base}${L.careersPath}/`);
+const HOME = everywhere(L => L.base), BLOG = everywhere(L => `${L.base}blog/`), CAREERS = everywhere(L => `${L.base}${L.careersPath}/`), HOUSE = everywhere(L => `${L.base}${L.house.slug}/`);
+const IDS = ['chores', 'savings', 'advances', 'plans', 'shopping', 'notes'];
 
+const NIGHTS = '/img/house-night-800.webp 800w, /img/house-night.webp 1600w', WIDE = '(max-width:1100px) 100vw, 1100px';
 function home(L) {
-  const H = L.home, lead = find(L, 'split-chores-fairly'), e = eur(L), shot = n => `phone-${n}${H.shotLang === 'en' ? '' : '-' + H.shotLang}`;
+  const H = L.home, lead = find(L, 'split-chores-fairly'), shot = n => `phone-${n}${H.shotLang === 'en' ? '' : '-' + H.shotLang}`;
   const row = p => `<a class="row" href="${p.url}"><div><h3>${esc(p.title)}</h3><p>${fill(L.blog.read, { n: p.minutes })}</p></div>${pic(p.image, '', '140px')}</a>`;
   return page(L, {
-    urls: HOME, cls: 'home', title: H.title, description: H.description, tools: NIGHT,
-    head: '<link rel="stylesheet" href="/home.css">\n<link rel="preload" as="image" href="/img/house-night.webp">\n'
+    urls: HOME, cls: 'home', title: H.title, description: H.description,
+    head: `<link rel="stylesheet" href="/home.css">\n<link rel="preload" as="image" href="/img/house-night.webp" imagesrcset="${NIGHTS}" imagesizes="${WIDE}" fetchpriority="high">\n`
       + ld({ '@type': 'WebSite', name: NAME, url: SITE + L.base, inLanguage: L.code }) + ld({ '@type': 'Organization', name: NAME, url: SITE + '/', logo: SITE + '/logo-512.png' }) + '\n',
-    scripts: `<script type="application/json" id="words">${JSON.stringify({ locale: L.locale, space: L.code !== 'en', ...L.live }).replace(/</g, '\\u003c')}</script><script type="module" src="/home.js"></script>`,
     body: `<div class="front"><section class="hero"><div class="w"><h1>${H.h1}</h1><p>${H.sub}</p><a class="btn big" href="${APP}">${L.nav.open}</a></div>
-<div class="model"><img id="poster" src="/img/house-night.webp" data-day="/img/house-day.webp" width="1600" height="720" alt="${esc(H.poster)}" fetchpriority="high"><canvas id="gl" aria-hidden="true"></canvas><div id="tags"></div></div></section>
-<section class="try" aria-label="${H.tryIt}"><div class="strip" id="strip" tabindex="0">${cards(L, e).map(c => `<section class="card" id="${c.id}" data-on="${c.on}"><h2>${c.title}</h2><form aria-label="${H.tryIt}">${c.demo}</form><p class="butler" aria-live="polite">${c.say}</p></section>`).join('\n')}</div><div class="turn" hidden><button type="button" data-turn="-1" aria-label="${H.back}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-turn="1" aria-label="${H.more}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></section></div>
+<a class="model still" href="${HOUSE[L.code]}"><img src="/img/house-night.webp" srcset="${NIGHTS}" sizes="${WIDE}" width="1600" height="720" alt="${esc(H.poster)}" fetchpriority="high"><span>${L.house.see}</span></a></section>
+<section class="w keeps"><h2>${L.features.h}</h2><dl>${L.features.items.map(([t, d], i) => `<div id="${IDS[i]}"><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section></div>
 <section class="phones"><div class="w"><h2>${H.phones}</h2><p>${H.phonesText}</p></div><div class="trio">${['checkin', 'today', 'tracking'].map(n => `<img src="/img/${shot(n)}.webp" width="640" height="1385" alt="${esc(H.shots[n])}" loading="lazy">`).join('')}</div></section>
 <section class="reads w"><h2>${H.blog}</h2><div class="split"><a class="first" href="${lead.url}">${pic(lead.image, '', '(max-width:900px) 100vw, 640px')}<h3>${esc(lead.title)}</h3><p>${esc(lead.description)}</p></a><div>${['mental-load', 'split-expenses-different-incomes', 'weekly-check-in', 'chore-list-for-couples'].map(k => row(find(L, k))).join('')}<a class="all" href="${L.base}blog/">${H.all}</a></div></div></section>
 <section class="faq w" id="questions"><h2>${H.faq}</h2><div>${L.faq.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
 <section class="last"><div class="w"><h2>${H.last}</h2><p>${H.lastText}</p><a class="btn big" href="${APP}">${L.nav.open}</a></div><img src="/img/rooms-night.webp" srcset="/img/rooms-night-1200.webp 1200w, /img/rooms-night.webp 2000w" sizes="(max-width:700px) 170vw, 100vw" width="2000" height="1125" alt="${esc(H.lastAlt)}" loading="lazy"></section>`,
+  });
+}
+// The 3D house and its cards. It has a page of its own because drawing it is heavy for a phone.
+function house(L) {
+  const H = L.home, D = L.house;
+  return page(L, {
+    urls: HOUSE, cls: 'home', title: `${D.title} | ${NAME}`, description: D.description, tools: NIGHT,
+    head: '<link rel="stylesheet" href="/home.css">\n',
+    scripts: `<script type="application/json" id="words">${JSON.stringify({ locale: L.locale, space: L.code !== 'en', ...L.live }).replace(/</g, '\\u003c')}</script><script type="module" src="/demo.js"></script>`,
+    body: `<div class="front demo"><section class="hero"><div class="w"><h1>${D.h1}</h1><p>${D.sub}</p></div>
+<div class="model"><img id="poster" src="/img/house-night.webp" srcset="${NIGHTS}" sizes="${WIDE}" data-day="/img/house-day.webp" width="1600" height="720" alt="${esc(H.poster)}" fetchpriority="high"><canvas id="gl" aria-hidden="true"></canvas><div id="tags"></div></div></section>
+<section class="try" aria-label="${H.tryIt}"><div class="strip" id="strip" tabindex="0">${cards(L, eur(L)).map(c => `<section class="card" id="${c.id}" data-on="${c.on}"><h2>${c.title}</h2><form aria-label="${H.tryIt}">${c.demo}</form><p class="butler" aria-live="polite">${c.say}</p></section>`).join('\n')}</div><div class="turn" hidden><button type="button" data-turn="-1" aria-label="${H.back}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-turn="1" aria-label="${H.more}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></section></div>${cta(L)}`,
   });
 }
 const blog = L => page(L, {
@@ -160,7 +173,7 @@ function careers(L) {
     urls: CAREERS, cls: 'careers', title: `${C.title} | ${NAME}`, description: C.description, image: 'study',
     body: `<section class="desk"><div class="w"><h1>${C.h1}</h1><p>${C.sub}</p></div>${pic('study', '', '100vw', 'fetchpriority="high"')}</section>
 <section class="w roles"><h2>${C.roles}</h2><div>${roles ? `<ul>${roles}</ul>` : `<h3>${C.none}</h3><p>${C.noneText}</p>`}${CONTACT && !roles ? `<p>${C.write}</p>${mail(C.mail)}` : ''}</div></section>
-<section class="work"><div class="w"><h2>${C.work}</h2><dl>${C.points.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><a class="btn big" href="${L.base}#chores">${C.see}</a></div></section>`,
+<section class="work"><div class="w"><h2>${C.work}</h2><dl>${C.points.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><a class="btn big" href="${HOUSE[L.code]}">${C.see}</a></div></section>`,
   });
 }
 
@@ -190,11 +203,11 @@ const all = Object.values(POSTS).flat(), latest = all.map(p => p.updated || p.da
 // Translations are declared in each page's <head>. Repeating them here would make browsers show the sitemap as a wall of text.
 const entry = (urls, day) => { for (const c in urls) map.push(`<url><loc>${SITE}${urls[c]}</loc><lastmod>${day}</lastmod></url>`); };
 for (const L of LANGS) {
-  save(HOME[L.code], home(L)); save(BLOG[L.code], blog(L)); save(CAREERS[L.code], careers(L)); for (const set of LEGAL) save(set[L.code].url, legal(L, set));
+  save(HOME[L.code], home(L)); save(BLOG[L.code], blog(L)); save(CAREERS[L.code], careers(L)); save(HOUSE[L.code], house(L)); for (const set of LEGAL) save(set[L.code].url, legal(L, set));
   for (const p of POSTS[L.code]) save(p.url, article(L, p));
   save(`${L.base}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${NAME}, ${L.nav.blog}</title><link>${SITE}${BLOG[L.code]}</link><description>${esc(L.blog.feed)}</description><language>${L.code}</language><atom:link href="${SITE}${L.base}feed.xml" rel="self" type="application/rss+xml"/>\n${POSTS[L.code].map(p => `<item><title>${esc(p.title)}</title><link>${SITE}${p.url}</link><guid>${SITE}${p.url}</guid><pubDate>${new Date(p.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 }
-for (const u of [HOME, BLOG, CAREERS]) entry(u, latest);
+for (const u of [HOME, HOUSE, BLOG, CAREERS]) entry(u, latest);
 for (const set of LEGAL) entry(everywhere(L => set[L.code].url), set.en.date);
 for (const k of new Set(all.map(p => p.key))) entry(everywhere(L => POSTS[L.code].find(p => p.key === k)?.url), all.filter(p => p.key === k).map(p => p.updated || p.date).sort().at(-1));
 save('/404.html', page(en, { urls: { en: '/404.html' }, index: false, title: `${en.lost.title} | ${NAME}`, description: en.lost.text, body: `<div class="w blog">${LANGS.map((L, i) => `<section lang="${L.code}" class="lost">${i ? `<h2>${L.lost.h1}</h2>` : `<h1>${L.lost.h1}</h1>`}<p class="intro">${tidy(L, L.lost.text)}</p><p><a href="${L.base}">${NAME}</a>, <a href="${L.base}blog/">${L.nav.blog}</a></p></section>`).join('')}</div>` }));

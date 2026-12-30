@@ -1,5 +1,5 @@
-// The small demos on the home page. Each card changes something you can see on the house; `on` names the labels that lead to it.
-// The words are in lang/, and what the demos do is in static/home.js.
+// The small demos under the 3D house. Each card changes something you can see on the house; `on` names the labels that lead to it.
+// The words are in lang/, and what the demos do is in static/demo.js.
 const pick = (type, name, list, on = []) => `<div class="picks">${list.map((t, i) => `<label><input type="${type}" name="${name}" value="${i}"${on.includes(i) ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
 const chore = (t, who, cls, when) => `<label class="chore"><input type="checkbox" name="chore" data-who="${cls}"><span><b>${t}</b><small>${when}</small></span><i class="${cls}" title="${who}">${cls === 'both' ? '' : who[0]}</i></label>`;
 export const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);

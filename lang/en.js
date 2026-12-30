@@ -13,6 +13,8 @@ export default {
     blog: 'From the blog', all: 'All articles', faq: 'Questions',
     last: 'The lights are on', lastText: 'Open the house together and see what’s waiting this week.', lastAlt: 'The whole house seen from above at night, with its rooms lit, a terrace and a pool',
   },
+  house: { slug: 'house', title: 'Try Shared Home on the 3D house', description: 'Finish a chore, set money aside, leave a note, and watch the house change. A demo with nothing to install and no account.', h1: 'Change something, watch the house', sub: 'Turn the house with your finger or mouse, then try the cards. Nothing you do here is saved.', see: 'Try it on the 3D house' },
+  features: { h: 'What the house keeps for you', items: [['Chores', 'Each one has an owner, a date and a repeat. The ones you both dread can swap sides each time.'], ['Savings', 'Enter a price and a monthly amount, and see the month you can expect to buy.'], ['Advances', 'One of you pays, the other owes a share. The app keeps the balance until you settle it.'], ['Plans', 'A shared calendar with countdowns and repeating plans, from tonight’s cinema to the summer.'], ['Shopping', 'One list on both phones. Bought it before? It’s one tap to add it again.'], ['Notes', 'A few words, sealed until they’re opened, and answered with a heart.']] },
   cards: {
     chores: 'Finish a chore, light a window', bins: 'Take out the bins', sheets: 'Change the sheets', plants: 'Water the plants', weekly: 'Every week', turns: 'Takes turns', either: 'Either',
     savings: 'Watch the big things get closer', sofa: 'New sofa', of: 'of', month: 'Each month', ready6: 'Ready in 6 months',

@@ -77,7 +77,7 @@ function turn(now) { const d = Math.min(0.05, (now - turning) / 1000) * 1.4; tur
 const night = poster.src;
 $('lights').hidden = false;
 $('lights').onclick = () => {
-  want = +!want; $('lights').setAttribute('aria-pressed', !!want); poster.src = want ? poster.dataset.day : night;
+  want = +!want; $('lights').setAttribute('aria-pressed', !!want); poster.removeAttribute('srcset'); poster.src = want ? poster.dataset.day : night;
   if (calm.matches || !house) light(want); else if (!turning) { turning = performance.now(); requestAnimationFrame(turn); }
 };
 

@@ -13,6 +13,8 @@ export default {
     blog: 'Del blog', all: 'Todos los artículos', faq: 'Preguntas',
     last: 'Las luces están encendidas', lastText: 'Abrid la casa juntos y ved qué os espera esta semana.', lastAlt: 'La casa entera vista desde arriba de noche, con las habitaciones iluminadas, una terraza y una piscina',
   },
+  house: { slug: 'casa', title: 'Prueba Shared Home en la casa en 3D', description: 'Termina una tarea, aparta dinero, deja una nota y mira cómo cambia la casa. Una demo sin instalar nada y sin cuenta.', h1: 'Cambia algo y mira la casa', sub: 'Gira la casa con el dedo o el ratón y prueba las tarjetas. Nada de lo que hagas aquí se guarda.', see: 'Probar la casa en 3D' },
+  features: { h: 'Lo que la casa recuerda por vosotros', items: [['Tareas', 'Cada una tiene un responsable, una fecha y una repetición. Las que odiáis los dos pueden ir por turnos.'], ['Ahorro', 'Poned un precio y una cantidad al mes, y ved en qué mes podréis comprar.'], ['Adelantos', 'Uno paga y el otro debe su parte. La app guarda el saldo hasta que lo saldáis.'], ['Planes', 'Un calendario compartido con cuentas atrás y planes que se repiten, del cine de hoy al verano.'], ['Compra', 'Una lista en los dos móviles. ¿Ya lo comprasteis antes? Se añade otra vez con un toque.'], ['Notas', 'Unas palabras, selladas hasta que se abren, y un corazón como respuesta.']] },
   cards: {
     chores: 'Una tarea hecha, una ventana encendida', bins: 'Sacar la basura', sheets: 'Cambiar las sábanas', plants: 'Regar las plantas', weekly: 'Cada semana', turns: 'Por turnos', either: 'Cualquiera',
     savings: 'Ved cómo se acercan los grandes planes', sofa: 'Sofá nuevo', of: 'de', month: 'Cada mes', ready6: 'Listo en 6 meses',
