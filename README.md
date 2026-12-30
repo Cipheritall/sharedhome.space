@@ -50,3 +50,4 @@ The site is its own Vercel project, separate from the app's.
 - `posts/`: the articles
 - `static/`: styles, script, pictures and fonts (both fonts are under the SIL Open Font License)
 - `vendor/`: the Markdown converter (marked, MIT)
+- `brand/`: the logo files. `logo.svg` for light backgrounds, `logo-on-dark.svg` for dark ones, `symbol*.svg` without the name, `favicon.svg` for very small sizes. The lettering is drawn from Outfit (SIL Open Font License)
