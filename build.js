@@ -165,7 +165,8 @@ function save(url, text) {
   fs.writeFileSync(path.join(out, file), text);
 }
 const all = Object.values(POSTS).flat(), latest = all.map(p => p.updated || p.date).sort().at(-1), map = [];
-const entry = (urls, day) => { for (const c in urls) map.push(`<url><loc>${SITE}${urls[c]}</loc>${Object.entries(urls).map(([o, u]) => `<xhtml:link rel="alternate" hreflang="${o}" href="${SITE}${u}"/>`).join('')}<lastmod>${day}</lastmod></url>`); };
+// Translations are declared in each page's <head>. Repeating them here would make browsers show the sitemap as a wall of text.
+const entry = (urls, day) => { for (const c in urls) map.push(`<url><loc>${SITE}${urls[c]}</loc><lastmod>${day}</lastmod></url>`); };
 for (const L of LANGS) {
   save(HOME[L.code], home(L)); save(BLOG[L.code], blog(L)); save(CAREERS[L.code], careers(L));
   for (const p of POSTS[L.code]) save(p.url, article(L, p));
@@ -174,6 +175,6 @@ for (const L of LANGS) {
 for (const u of [HOME, BLOG, CAREERS]) entry(u, latest);
 for (const k of new Set(all.map(p => p.key))) entry(everywhere(L => POSTS[L.code].find(p => p.key === k)?.url), all.filter(p => p.key === k).map(p => p.updated || p.date).sort().at(-1));
 save('/404.html', page(en, { urls: { en: '/404.html' }, index: false, title: `${en.lost.title} | ${NAME}`, description: en.lost.text, body: `<div class="w blog">${LANGS.map((L, i) => `<section lang="${L.code}" class="lost">${i ? `<h2>${L.lost.h1}</h2>` : `<h1>${L.lost.h1}</h1>`}<p class="intro">${tidy(L, L.lost.text)}</p><p><a href="${L.base}">${NAME}</a>, <a href="${L.base}blog/">${L.nav.blog}</a></p></section>`).join('')}</div>` }));
-save('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${map.join('\n')}\n</urlset>\n`);
+save('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${map.join('\n')}\n</urlset>\n`);
 save('/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${map.length} pages in ${LANGS.length} languages into ${out}`);
