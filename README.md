@@ -37,6 +37,10 @@ related: split-chores-fairly, mental-load
 
 For a translation, add a file with its own name to `posts/fr/` or `posts/es/`, and a line `key: moving-in-together` that names the English one. In links and in `related`, always use the English names, as in `/blog/mental-load/`: the build finds the right language, and stops if an article is missing there.
 
+## Terms of use
+
+One file per language in `terms/`. After a change, update all three and their `date`, and tell people who use the app. The company name comes from `OPERATOR` in `config.js`.
+
 ## Careers
 
 Open roles go in `JOBS` in `config.js`. `CONTACT`, in the same file, is the address people write to.
