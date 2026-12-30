@@ -49,6 +49,6 @@ export default {
       ['Tacto con un tema delicado', 'Quién hace más, quién debe qué, quién está cansado. La app lo muestra con claridad y nunca toma partido.'],
     ], see: 'Compruébalo tú',
   },
-  footer: { line: 'La app de casa para dos.', app: 'En la app', features: ['Tareas', 'Ahorro', 'Adelantos', 'Planes', 'Compra', 'Notas'], guides: 'Guías', site: 'Shared Home', feed: 'Canal RSS', languages: 'Idiomas', quiet: 'Este sitio no usa cookies ni te rastrea.' },
+  footer: { line: 'La app de casa para dos.', help: 'Ayuda', questions: 'Preguntas', privacy: 'Privacidad (en inglés)', guides: 'Guías', site: 'Shared Home', feed: 'Canal RSS', languages: 'Idiomas', quiet: 'Este sitio no usa cookies ni te rastrea.' },
   lost: { title: 'Página no encontrada', h1: 'Aquí no hay ninguna habitación', text: 'Puede que la dirección haya cambiado. Prueba con la casa o con el blog.' },
 };

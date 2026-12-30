@@ -39,7 +39,7 @@ For a translation, add a file with its own name to `posts/fr/` or `posts/es/`, a
 
 ## Careers
 
-Open roles go in `JOBS` in `config.js`. Until `CONTACT` holds an email address there, the page shows no way to write.
+Open roles go in `JOBS` in `config.js`. `CONTACT`, in the same file, is the address people write to.
 
 ## Deploy on Vercel
 

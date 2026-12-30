@@ -49,6 +49,6 @@ export default {
       ['Du soin pour un sujet délicat', 'Qui en fait plus, qui doit quoi, qui est fatigué. L’appli le montre simplement et ne prend jamais parti.'],
     ], see: 'Jugez par vous-même',
   },
-  footer: { line: 'L’appli de la maison, à deux.', app: 'Dans l’appli', features: ['Tâches', 'Épargne', 'Avances', 'Sorties', 'Courses', 'Petits mots'], guides: 'Guides', site: 'Shared Home', feed: 'Flux RSS', languages: 'Langues', quiet: 'Ce site ne dépose aucun cookie et ne vous suit pas.' },
+  footer: { line: 'L’appli de la maison, à deux.', help: 'Aide', questions: 'Questions', privacy: 'Confidentialité', guides: 'Guides', site: 'Shared Home', feed: 'Flux RSS', languages: 'Langues', quiet: 'Ce site ne dépose aucun cookie et ne vous suit pas.' },
   lost: { title: 'Page introuvable', h1: 'Il n’y a pas de pièce ici', text: 'L’adresse a peut-être changé. Essayez la maison ou le blog.' },
 };

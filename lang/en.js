@@ -50,6 +50,6 @@ export default {
       ['Care with a delicate subject', 'Who does more, who owes what, who is tired. The app shows it plainly and never takes sides.'],
     ], see: 'See it for yourself',
   },
-  footer: { line: 'The home app for two.', app: 'In the app', features: ['Chores', 'Savings', 'Advances', 'Plans', 'Shopping', 'Notes'], guides: 'Guides', site: 'Shared Home', feed: 'RSS feed', languages: 'Languages', quiet: 'This site sets no cookies and doesn’t track you.' },
+  footer: { line: 'The home app for two.', help: 'Help', questions: 'Questions', privacy: 'Privacy', guides: 'Guides', site: 'Shared Home', feed: 'RSS feed', languages: 'Languages', quiet: 'This site sets no cookies and doesn’t track you.' },
   lost: { title: 'Page not found', h1: 'There’s no room here', text: 'The address may have changed. Try the house or the blog.' },
 };
