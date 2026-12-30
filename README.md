@@ -1,0 +1,52 @@
+# Shared Home, the public site
+
+The home page and blog for <https://www.sharedhome.space>. Every "Open the app" button goes to <https://app.sharedhome.space>. It is separate from the app, which lives in the `our-week` repository: no accounts, no database, no cookies, no tracking.
+
+## Build
+
+Needs Node 22 and nothing else.
+
+```sh
+node build.js      # writes dist/
+```
+
+`dist/` is plain files, so any static host can serve it.
+
+## Add an article
+
+Add a Markdown file to `posts/`. The file name becomes the address: `posts/moving-in-together.md` is served at `/blog/moving-in-together/`. Start it with:
+
+```
+---
+title: Moving in together, a checklist
+description: One or two sentences. Shown in search results and on the blog.
+date: 2027-01-15
+image: entrance-hall
+alt: What the picture shows
+related: split-chores-fairly, mental-load
+---
+```
+
+`image` is one of: living-room, fireside, library, study, kitchen, pantry, terrace, entrance-hall. After a real revision, add `updated: 2027-03-01`. The sitemap, feed and blog page update on the next build.
+
+## Deploy on Vercel
+
+The site is its own Vercel project, separate from the app's.
+
+1. Import this repository. `vercel.json` holds the settings.
+2. Under Domains, add `www.sharedhome.space` and `sharedhome.space`, with the second redirecting to the first. Vercel shows the DNS records to add.
+3. Keep `app.sharedhome.space` on the app's own project.
+4. Add the site in Google Search Console and submit `https://www.sharedhome.space/sitemap.xml`.
+
+## Or on your own server
+
+`docker compose up -d --build` in this folder serves it on `127.0.0.1:3001`. Point your HTTPS proxy for `www.sharedhome.space` there, and redirect `sharedhome.space` to it.
+
+## Files
+
+- `config.js`: the site's address, the app's address and the name
+- `home.js`: the words and demos on the home page. `static/home.js` makes them work, `static/home.css` styles them
+- `static/house/`: the small 3D house from the app's Today screen, copied from `../our-week/src` when that repository is next to this one. Otherwise the copy here is used. Without WebGL the page shows a picture instead
+- `posts/`: the articles
+- `static/`: styles, script, pictures and fonts (both fonts are under the SIL Open Font License)
+- `vendor/`: the Markdown converter (marked, MIT)
