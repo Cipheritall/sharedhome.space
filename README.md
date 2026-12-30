@@ -43,7 +43,7 @@ One file per language in `terms/`. After a change, update all three and their `d
 
 ## Counting visits
 
-`GTM` in `config.js` is the Tag Manager container, which sends visits to Google Analytics. `static/site.js` asks first and loads it only after a yes, on `www.sharedhome.space` only. What visitors are told is in `cookies/` and in `cookies` in `lang/`: keep it true when you add a tag to the container.
+`GTM` in `config.js` is the Tag Manager container, which sends visits to Google Analytics. `static/site.js` asks first and loads it only after a yes, on `sharedhome.space` only, with or without `www`. What visitors are told is in `cookies/` and in `cookies` in `lang/`: keep it true when you add a tag to the container.
 
 ## Careers
 

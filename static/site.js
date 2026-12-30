@@ -17,7 +17,7 @@
     f.addEventListener('input', draw); f.addEventListener('submit', e => e.preventDefault()); draw();
   }
   // Visit counting: asked first, kept 6 months, and nothing is loaded from Google before a yes.
-  const ask = document.getElementById('ask'), KEY = 'cookie-choice', here = location.hostname === ask.dataset.host;
+  const ask = document.getElementById('ask'), KEY = 'cookie-choice', bare = h => h.replace(/^www\./, ''), here = bare(location.hostname) === bare(ask.dataset.host);
   const read = () => { try { const c = JSON.parse(localStorage.getItem(KEY)); return c && Date.now() - c.at < 182 * 864e5 ? c.ok : null; } catch { return null; } };
   const erase = () => document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => /^_ga/.test(n)).forEach(n => { for (const d of ['', location.hostname, '.' + location.hostname, '.' + location.hostname.replace(/^www\./, '')]) document.cookie = `${n}=; Max-Age=0; path=/${d && '; domain=' + d}`; });
   let on = false;
