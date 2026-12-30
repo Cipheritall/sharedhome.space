@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { marked } from './vendor/marked.esm.js';
-import { SITE, APP, NAME, CONTACT, OPERATOR, JOBS } from './config.js';
+import { SITE, APP, NAME, CONTACT, OPERATOR, GTM, JOBS } from './config.js';
 import { cards, fill } from './cards.js';
 import en from './lang/en.js';
 import fr from './lang/fr.js';
@@ -69,15 +69,16 @@ for (const L of LANGS) for (const p of POSTS[L.code]) {
     .replace('<p>{{split}}</p>', () => calculator(L));
 }
 
-// ---- terms of use: terms/<language>.md ----
-const TERMS = Object.fromEntries(LANGS.map(L => {
-  const words = { operator: OPERATOR, contact: CONTACT, privacy: `${APP}privacy.html${L.code === 'fr' ? '#fr' : ''}` };
-  const [, top, text] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(fs.readFileSync(path.join(here, 'terms', L.code + '.md'), 'utf8').replace(/\r/g, ''));
+// ---- plain pages: terms/<language>.md and cookies/<language>.md ----
+const plain = folder => Object.fromEntries(LANGS.map(L => {
+  const words = { operator: OPERATOR, contact: CONTACT, privacy: `${APP}privacy.html${L.code === 'fr' ? '#fr' : ''}`, choice: `<p><button class="btn" type="button" data-cookies>${L.cookies.choice}</button></p>` };
+  const [, top, text] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(fs.readFileSync(path.join(here, folder, L.code + '.md'), 'utf8').replace(/\r/g, ''));
   const t = Object.fromEntries(top.split('\n').map(l => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
   t.url = `${L.base}${t.slug}/`; t.heads = [];
   t.html = marked.parse(tidy(L, text).replace(/\{\{(\w+)\}\}/g, (_, k) => words[k])).replace(/<h2>(.*?)<\/h2>/g, (_, h) => { const id = slug(h); t.heads.push([id, h]); return `<h2 id="${id}">${h}</h2>`; });
   return [L.code, t];
 }));
+const TERMS = plain('terms'), COOKIES = plain('cookies');
 
 // ---- page frame ----
 const NIGHT = '<button id="lights" type="button" aria-label="LABEL" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></g><path class="moon" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10Z"/></svg></button>';
@@ -106,10 +107,11 @@ ${head}</head><body class="${cls}">
 <main id="main">${body}</main>
 <footer><div class="w cols4"><div class="brand"><a class="logo" href="${home}" aria-label="${NAME}">${LOGO}</a><p>${F.line}</p><a class="btn" href="${APP}">${N.open}</a></div>
 <nav class="guides" aria-label="${F.guides}"><h2>${F.guides}</h2>${POSTS[L.code].map(p => `<a href="${p.url}">${esc(p.title)}</a>`).join('')}</nav>
-<nav aria-label="${F.help}"><h2>${F.help}</h2><a href="${home}#questions">${F.questions}</a>${CONTACT ? `<a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>` : ''}<a href="${APP}privacy.html${L.code === 'fr' ? '#fr' : ''}">${F.privacy}</a><a href="${TERMS[L.code].url}">${TERMS[L.code].title}</a></nav>
+<nav aria-label="${F.help}"><h2>${F.help}</h2><a href="${home}#questions">${F.questions}</a>${CONTACT ? `<a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>` : ''}<a href="${APP}privacy.html${L.code === 'fr' ? '#fr' : ''}">${F.privacy}</a><a href="${TERMS[L.code].url}">${TERMS[L.code].title}</a><a href="${COOKIES[L.code].url}">Cookies</a></nav>
 <nav aria-label="${F.site}"><h2>${F.site}</h2><a href="${home}blog/">${N.blog}</a><a href="${careers}">${N.careers}</a><a href="${L.base}feed.xml">${F.feed}</a></nav></div>
-<div class="w base"><p>© ${new Date().getFullYear()} ${NAME}. ${F.quiet}</p><nav class="tongues" aria-label="${F.languages}">${tongues}</nav></div>
+<div class="w base"><p>© ${new Date().getFullYear()} ${NAME}. ${F.quiet} <button type="button" data-cookies>${L.cookies.choice}</button></p><nav class="tongues" aria-label="${F.languages}">${tongues}</nav></div>
 <svg class="big-name" viewBox="126 14 387 44" aria-hidden="true"><path d="${LETTERS}"/></svg></footer>
+<section class="ask" id="ask" aria-labelledby="ask-h" data-gtm="${GTM}" data-host="${new URL(SITE).host}" hidden><h2 id="ask-h" tabindex="-1">${L.cookies.h}</h2><p>${L.cookies.text} <a href="${COOKIES[L.code].url}">${L.cookies.more}</a></p><div><button type="button" data-ok="no">${L.cookies.no}</button><button type="button" data-ok="yes">${L.cookies.yes}</button></div></section>
 <script src="/site.js" defer></script>${scripts}</body></html>`);
 }
 const teaser = (p, h = 'h3') => `<article class="teaser"><a href="${p.url}">${pic(p.image, '', '(max-width:700px) 100vw, 380px')}<${h}>${esc(p.title)}</${h}></a><p>${esc(p.description)}</p></article>`;
@@ -162,11 +164,11 @@ function careers(L) {
   });
 }
 
-const LEGAL = everywhere(L => TERMS[L.code].url);
-function terms(L) {
-  const t = TERMS[L.code];
+const LEGAL = [TERMS, COOKIES];
+function legal(L, set) {
+  const t = set[L.code];
   return page(L, {
-    urls: LEGAL, title: `${t.title} | ${NAME}`, description: t.description,
+    urls: everywhere(o => set[o.code].url), title: `${t.title} | ${NAME}`, description: t.description,
     body: `<article class="post plain"><header><h1>${t.title}</h1><p class="intro">${t.description}</p><p class="meta"><time datetime="${t.date}">${fill(L.blog.updated, { d: nice(L, t.date) })}</time></p></header>
 <div class="cols"><nav class="toc" aria-label="${L.blog.toc}">${t.heads.map(([i, h]) => `<a href="#${i}">${h}</a>`).join('')}</nav><div class="text">${t.html}</div></div></article>`,
   });
@@ -188,12 +190,12 @@ const all = Object.values(POSTS).flat(), latest = all.map(p => p.updated || p.da
 // Translations are declared in each page's <head>. Repeating them here would make browsers show the sitemap as a wall of text.
 const entry = (urls, day) => { for (const c in urls) map.push(`<url><loc>${SITE}${urls[c]}</loc><lastmod>${day}</lastmod></url>`); };
 for (const L of LANGS) {
-  save(HOME[L.code], home(L)); save(BLOG[L.code], blog(L)); save(CAREERS[L.code], careers(L)); save(LEGAL[L.code], terms(L));
+  save(HOME[L.code], home(L)); save(BLOG[L.code], blog(L)); save(CAREERS[L.code], careers(L)); for (const set of LEGAL) save(set[L.code].url, legal(L, set));
   for (const p of POSTS[L.code]) save(p.url, article(L, p));
   save(`${L.base}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${NAME}, ${L.nav.blog}</title><link>${SITE}${BLOG[L.code]}</link><description>${esc(L.blog.feed)}</description><language>${L.code}</language><atom:link href="${SITE}${L.base}feed.xml" rel="self" type="application/rss+xml"/>\n${POSTS[L.code].map(p => `<item><title>${esc(p.title)}</title><link>${SITE}${p.url}</link><guid>${SITE}${p.url}</guid><pubDate>${new Date(p.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 }
 for (const u of [HOME, BLOG, CAREERS]) entry(u, latest);
-entry(LEGAL, TERMS.en.date);
+for (const set of LEGAL) entry(everywhere(L => set[L.code].url), set.en.date);
 for (const k of new Set(all.map(p => p.key))) entry(everywhere(L => POSTS[L.code].find(p => p.key === k)?.url), all.filter(p => p.key === k).map(p => p.updated || p.date).sort().at(-1));
 save('/404.html', page(en, { urls: { en: '/404.html' }, index: false, title: `${en.lost.title} | ${NAME}`, description: en.lost.text, body: `<div class="w blog">${LANGS.map((L, i) => `<section lang="${L.code}" class="lost">${i ? `<h2>${L.lost.h1}</h2>` : `<h1>${L.lost.h1}</h1>`}<p class="intro">${tidy(L, L.lost.text)}</p><p><a href="${L.base}">${NAME}</a>, <a href="${L.base}blog/">${L.nav.blog}</a></p></section>`).join('')}</div>` }));
 save('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${map.join('\n')}\n</urlset>\n`);

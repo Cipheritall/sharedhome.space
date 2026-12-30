@@ -49,6 +49,7 @@ export default {
       ['Du soin pour un sujet délicat', 'Qui en fait plus, qui doit quoi, qui est fatigué. L’appli le montre simplement et ne prend jamais parti.'],
     ], see: 'Jugez par vous-même',
   },
-  footer: { line: 'L’appli de la maison, à deux.', help: 'Aide', questions: 'Questions', privacy: 'Confidentialité', guides: 'Guides', site: 'Shared Home', feed: 'Flux RSS', languages: 'Langues', quiet: 'Ce site ne dépose aucun cookie et ne vous suit pas.' },
+  footer: { line: 'L’appli de la maison, à deux.', help: 'Aide', questions: 'Questions', privacy: 'Confidentialité', guides: 'Guides', site: 'Shared Home', feed: 'Flux RSS', languages: 'Langues', quiet: 'Ce site ne compte les visites qu’avec votre accord.' },
+  cookies: { h: 'Pouvons-nous compter votre visite ?', text: 'Avec votre accord, Google Analytics dépose des cookies qui nous montrent quelles pages sont lues. Sans publicité.', no: 'Refuser', yes: 'Accepter', more: 'En savoir plus', choice: 'Choix des cookies' },
   lost: { title: 'Page introuvable', h1: 'Il n’y a pas de pièce ici', text: 'L’adresse a peut-être changé. Essayez la maison ou le blog.' },
 };

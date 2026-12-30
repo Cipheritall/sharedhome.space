@@ -39,3 +39,7 @@ footer{background:#1b1d2a;color:#fff;overflow:hidden;padding-top:clamp(56px,7vw,
 @media(max-width:600px){.top nav{gap:4px}.work dl{grid-template-columns:minmax(0,1fr);gap:30px}.logo svg{height:26px}.top .btn{padding:9px 13px;font-size:15px}.list,.calc .in{grid-template-columns:minmax(0,1fr)}.calc{padding:20px 16px}table{font-size:14px}th,td{padding-right:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .plain{padding-top:clamp(40px,6vw,80px);padding-bottom:88px}.plain .cols{margin-top:48px}.plain .text>h2:first-child{margin-top:0}
+.base button{font:inherit;color:#fff;background:none;border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ask{position:fixed;z-index:20;left:20px;bottom:20px;width:min(430px,calc(100% - 40px));background:#fff;color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 14px 50px #0b0c1459}.ask[hidden]{display:none}.ask h2,.home .ask h2{font-size:22px;line-height:1.2}.ask h2:focus{outline:0}.ask p{font-size:16px;line-height:1.45;margin:8px 0 16px}.ask div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ask button{min-height:48px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:700 16px Inst,sans-serif;cursor:pointer}.ask button:hover{background:#3a3d52}
+@media(max-width:600px){.ask{left:12px;bottom:12px;width:calc(100% - 24px);padding:18px}}
+button.btn{border:0;font:700 17px Inst,sans-serif;cursor:pointer}

@@ -1,6 +1,6 @@
 # Shared Home, the public site
 
-The home page and blog for <https://www.sharedhome.space>. Every "Open the app" button goes to <https://app.sharedhome.space>. It is separate from the app, which lives in the `our-week` repository: no accounts, no database, no cookies, no tracking.
+The home page and blog for <https://www.sharedhome.space>. Every "Open the app" button goes to <https://app.sharedhome.space>. It is separate from the app, which lives in the `our-week` repository: no accounts and no database. Visits are counted with Google Analytics only after a visitor agrees.
 
 ## Build
 
@@ -40,6 +40,10 @@ For a translation, add a file with its own name to `posts/fr/` or `posts/es/`, a
 ## Terms of use
 
 One file per language in `terms/`. After a change, update all three and their `date`, and tell people who use the app. The company name comes from `OPERATOR` in `config.js`.
+
+## Counting visits
+
+`GTM` in `config.js` is the Tag Manager container, which sends visits to Google Analytics. `static/site.js` asks first and loads it only after a yes, on `www.sharedhome.space` only. What visitors are told is in `cookies/` and in `cookies` in `lang/`: keep it true when you add a tag to the container.
 
 ## Careers
 
