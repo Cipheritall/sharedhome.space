@@ -52,6 +52,6 @@ export default {
     ], see: 'Jugez par vous-même',
   },
   footer: { line: 'L’appli de la maison, à deux.', help: 'Aide', questions: 'Questions', privacy: 'Confidentialité', guides: 'Guides', site: 'Shared Home', feed: 'Flux RSS', languages: 'Langues', quiet: 'Ce site ne compte les visites qu’avec votre accord.' },
-  cookies: { h: 'Pouvons-nous compter votre visite ?', text: 'Avec votre accord, Google Analytics dépose des cookies qui nous montrent quelles pages sont lues. Sans publicité.', no: 'Refuser', yes: 'Accepter', more: 'En savoir plus', choice: 'Choix des cookies' },
+  cookies: { h: 'Pouvons-nous compter votre visite ?', text: 'Avec votre accord, Google Analytics dépose des cookies qui nous montrent quelles pages sont lues. Sans publicité.', no: 'Refuser', yes: 'Accepter', more: 'Notre usage des cookies', choice: 'Choix des cookies' },
   lost: { title: 'Page introuvable', h1: 'Il n’y a pas de pièce ici', text: 'L’adresse a peut-être changé. Essayez la maison ou le blog.' },
 };

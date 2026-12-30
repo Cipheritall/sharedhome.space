@@ -52,6 +52,6 @@ export default {
     ], see: 'Compruébalo tú',
   },
   footer: { line: 'La app de casa para dos.', help: 'Ayuda', questions: 'Preguntas', privacy: 'Privacidad (en inglés)', guides: 'Guías', site: 'Shared Home', feed: 'Canal RSS', languages: 'Idiomas', quiet: 'Este sitio solo cuenta las visitas si estás de acuerdo.' },
-  cookies: { h: '¿Podemos contar tu visita?', text: 'Si estás de acuerdo, Google Analytics guarda cookies que nos muestran qué páginas se leen. Sin publicidad.', no: 'Rechazar', yes: 'Aceptar', more: 'Más información', choice: 'Elegir cookies' },
+  cookies: { h: '¿Podemos contar tu visita?', text: 'Si estás de acuerdo, Google Analytics guarda cookies que nos muestran qué páginas se leen. Sin publicidad.', no: 'Rechazar', yes: 'Aceptar', more: 'Cómo usamos las cookies', choice: 'Elegir cookies' },
   lost: { title: 'Página no encontrada', h1: 'Aquí no hay ninguna habitación', text: 'Puede que la dirección haya cambiado. Prueba con la casa o con el blog.' },
 };
