@@ -40,19 +40,19 @@ Go down the list and give each job a mark: happy to do it, don't mind, or dread 
 
 Now add up the minutes on each side. Equal totals are fair if your weeks are similar. If one of you works 45 hours and the other 25, look at the whole load instead: paid work, commute, chores and childcare together. The aim is for both of you to have a similar amount of free time.
 
-Here is a small example. Nora and Elias work similar hours.
+Here is a small example. Adeline and Nathan work similar hours.
 
 | Job | Minutes a week | Who |
 | --- | --- | --- |
-| Cooking on weekdays | 200 | Nora |
-| Dishes and kitchen | 140 | Elias |
-| Groceries | 75 | Elias |
-| Laundry | 60 | Nora |
-| Vacuuming | 40 | Elias |
+| Cooking on weekdays | 200 | Adeline |
+| Dishes and kitchen | 140 | Nathan |
+| Groceries | 75 | Nathan |
+| Laundry | 60 | Adeline |
+| Vacuuming | 40 | Nathan |
 | Bathroom | 35 | Take turns |
-| Bills and admin | 25 | Elias |
+| Bills and admin | 25 | Nathan |
 
-Nora has 260 minutes and Elias 280. With the bathroom shared, they land at about 278 and 298. That's close enough. Chasing the last twenty minutes costs more goodwill than it saves.
+Adeline has 260 minutes and Nathan 280. With the bathroom shared, they land at about 278 and 298. That's close enough. Chasing the last twenty minutes costs more goodwill than it saves.
 
 ## Step 5: hand over the whole job
 

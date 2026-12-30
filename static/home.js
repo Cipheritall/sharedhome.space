@@ -27,9 +27,9 @@ const DEMO = {
   },
   advances() {
     const on = picked('advances').map(i => i.value), bal = (on.includes('0') ? 70 : 0) - (on.includes('1') ? 110 : 0); state.bal = bal;
-    $('d-owes').textContent = bal > 0 ? `Elias owes Nora ${eur(bal)}` : bal ? `Nora owes Elias ${eur(-bal)}` : 'Nobody owes anything';
+    $('d-owes').textContent = bal > 0 ? `Nathan owes Adeline ${eur(bal)}` : bal ? `Adeline owes Nathan ${eur(-bal)}` : 'Nobody owes anything';
     form('advances').querySelector('.act').disabled = !bal;
-    say('advances', bal > 0 ? `${eur(bal)} are due from Elias. A gentle word usually suffices. I can also cough.` : bal ? `${eur(-bal)} to return to Elias. Elegance lies in doing it before being asked.` : 'The accounts balance perfectly. I looked for a mistake, out of respect.');
+    say('advances', bal > 0 ? `${eur(bal)} are due from Nathan. A gentle word usually suffices. I can also cough.` : bal ? `${eur(-bal)} to return to Nathan. Elegance lies in doing it before being asked.` : 'The accounts balance perfectly. I looked for a mistake, out of respect.');
   },
   plans() {
     const on = picked('plans'); state.plans = on.map(() => 'both');
@@ -85,7 +85,7 @@ const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, BAG 
 function push() {
   if (!house) return;
   const s = state, tag = (key, html, name, cls = '') => ({ key, html, attrs: { type: 'button', 'data-key': key, 'aria-label': name, class: cls } });
-  const tags = [tag('a', `<i></i>Nora <b>${s.a}</b>`, `Nora, chores left: ${s.a}`, 'a'), tag('b', `<i></i>Elias <b>${s.b}</b>`, `Elias, chores left: ${s.b}`, 'b'), tag('jar', `<b>${Math.round(s.jar * 100)} %</b>`, 'Savings')];
+  const tags = [tag('a', `<i></i>Adeline <b>${s.a}</b>`, `Adeline, chores left: ${s.a}`, 'a'), tag('b', `<i></i>Nathan <b>${s.b}</b>`, `Nathan, chores left: ${s.b}`, 'b'), tag('jar', `<b>${Math.round(s.jar * 100)} %</b>`, 'Savings')];
   if (s.both) tags.push(tag('both', `<i></i>Either <b>${s.both}</b>`, `Either of you, chores left: ${s.both}`));
   if (s.items) tags.push(tag('basket', `${BAG}<b>${s.items}</b>`, `To buy: ${s.items}`));
   if (s.bal) tags.push(tag('scale', `<b>${eur(Math.abs(s.bal))}</b>`, 'Advances'));
