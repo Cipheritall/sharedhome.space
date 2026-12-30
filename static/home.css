@@ -1,7 +1,8 @@
 /* The home page. The small house is the app's own; each card below it changes something on it. */
 .home{--r:20px;--sky1:#1b1d2a;--sky2:#3d3b52;--on:#fff;--soft:#d6d5e2}.home:has(#lights[aria-pressed=true]){--sky1:#a9c0ce;--sky2:#e9e6e0;--on:#232536;--soft:#3e4152}
 .home .btn{border-radius:99px}.home h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04}
-.home .top{position:absolute;inset:0 0 auto;background:none}.home .top a:not(.btn){color:var(--on)}
+.home footer h2{font-size:16px;line-height:1.4}
+.home .top{position:absolute;inset:0 0 auto;background:none}.home .top a:not(.btn),.home .menu summary{color:var(--on)}
 #lights{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--on);cursor:pointer}#lights[hidden]{display:none}#lights svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#lights[aria-pressed=false] .moon,#lights[aria-pressed=true] .sun{display:none}
 .front{background:linear-gradient(var(--sky1),var(--sky2) 640px);color:var(--on);padding:clamp(96px,12vh,124px) 0 clamp(56px,7vw,88px);overflow:hidden}
 .hero{background:none;text-align:center}.hero h1{font-size:clamp(42px,5.3vw,80px);line-height:1.02;letter-spacing:-.01em}.hero p{font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--soft);margin:14px auto 20px;max-width:40em}.front :focus-visible{outline-color:var(--lamp)}
@@ -29,5 +30,5 @@
 
 @media(max-width:900px){.split,.faq{grid-template-columns:minmax(0,1fr)}.card{flex-basis:min(340px,86%)}.trio{height:440px;gap:14px}.trio img{width:230px}}
 @media(max-width:700px){.last img{width:170vw;margin-left:calc(50% - 85vw)}}
-@media(max-width:600px){.home h2{font-size:36px}.home .top nav{gap:8px}.home .top nav a[href*=blog]{display:none}.model{height:270px}.card{padding:20px}.card h2{font-size:23px}#tags button{font-size:14px;height:28px;padding:0 9px}.row img{width:96px}}
+@media(max-width:600px){.home h2{font-size:36px}.home .top nav{gap:8px}.home .top nav>.btn{display:none}.model{height:270px}.card{padding:20px}.card h2{font-size:23px}#tags button{font-size:14px;height:28px;padding:0 9px}.row img{width:96px}}
 @media(prefers-reduced-motion:reduce){.home *,.home *::before,.home *::after{transition:none!important}}

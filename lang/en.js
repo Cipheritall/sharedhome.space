@@ -1,0 +1,55 @@
+// English. fr.js and es.js have the same keys.
+export default {
+  code: 'en', name: 'English', locale: 'en-GB', og: 'en_GB', base: '/', careersPath: 'careers',
+  nav: { skip: 'Skip to content', main: 'Main', menu: 'Menu and languages', language: 'Language', try: 'Try it', blog: 'Blog', careers: 'Careers', open: 'Open the app', light: 'Daylight' },
+  home: {
+    title: 'Shared Home: the home app for couples',
+    description: 'Chores, dinners, shopping, savings and a weekly check-in for two people who share a home. In your browser or on your home screen, in English and French.',
+    h1: 'One home, run by the two of you', sub: 'Chores, dinners, savings and the talks that matter, in one app you both open.',
+    poster: 'A small model of a modern house at night, with lit windows, a pool and two people outside',
+    tryIt: 'Try it', back: 'Previous cards', more: 'More cards',
+    phones: 'The same house, on both your phones', phonesText: 'What one of you changes, the other sees. Decide dinner once, talk for ten minutes a week, and read your lists even without a signal.',
+    shots: { checkin: 'The weekly check-in screen, with the decisions still open', today: 'The Today screen in the evening, with the house and the next few days', tracking: 'The tracking screen, with savings against plan' }, shotLang: 'en',
+    blog: 'From the blog', all: 'All articles', faq: 'Questions',
+    last: 'The lights are on', lastText: 'Open the house together and see what’s waiting this week.', lastAlt: 'The whole house seen from above at night, with its rooms lit, a terrace and a pool',
+  },
+  cards: {
+    chores: 'Finish a chore, light a window', bins: 'Take out the bins', sheets: 'Change the sheets', plants: 'Water the plants', weekly: 'Every week', turns: 'Takes turns', either: 'Either',
+    savings: 'Watch the big things get closer', sofa: 'New sofa', of: 'of', month: 'Each month', ready6: 'Ready in 6 months',
+    advances: 'Know who paid for what', paid: ['Adeline paid the plumber, {140}', 'Nathan paid the garage, {220}'], settle: 'Settle everything',
+    plans: 'Have something to look forward to', plansQ: 'What’s on today?', plan: ['Climbing', 'Dinner with Ines and Paul', 'The cinema, finally', 'A swim'],
+    shopping: 'One list, two pairs of hands', shoppingQ: 'Tap what you need', item: ['Olive oil', 'Lemons', 'Coffee', 'Dishwasher salt', 'Candles', 'Something nice'],
+    notes: 'Leave a word for the other', notesQ: 'A note for Nathan', note: ['Thank you for this morning.', 'The last yoghurt is yours.', 'Good luck today.'],
+  },
+  // Used by static/home.js as the cards change. The majordomo's lines come from the app.
+  live: {
+    many: '{n} chores. I would begin with the shortest. It gives an impression of momentum.', one: 'One thing left. After that, I have no further objection to the sofa.', none: 'Everything is done. I have taken the liberty of being proud of you both.',
+    ready: 'Ready in {t}', buy: 'Ready to buy', put: 'Set aside {m}', full: 'All set aside', mid: '{p} towards “New sofa”. One might almost begin to choose the colour.', funded: '“New sofa” is fully funded. The rest is merely a matter of taste.',
+    owes: '{a} owes {b} {m}', even: 'Nobody owes anything', owed: '{m} are due from {o}. A gentle word usually suffices. I can also cough.', owe: '{m} to return to {o}. Elegance lies in doing it before being asked.', balanced: 'The accounts balance perfectly. I looked for a mistake, out of respect.',
+    plan: 'Today, “{t}”. The house will manage without you. It always says so, at least.', noPlan: 'Nothing in the diary. The pool is at twenty-eight degrees. Draw your own conclusions.',
+    lots: '{n} items. That is no longer shopping, that is logistics.', some: '{n} to buy, including “{t}”. The cellar, I am pleased to say, wants for nothing.', bought: 'The pantry is complete. I went in twice, simply to look at it.',
+    noNote: 'No letters today. Three words to Nathan would be enough. You know which ones.', note: 'Your note is in the letterbox. The seal is intact. My curiosity, less so.',
+    left: '{t}, chores left: {n}', either: 'Either', savings: 'Savings', advances: 'Advances', toBuy: 'To buy: {n}', plans: 'Plans today: {n}', aNote: 'A note',
+  },
+  faq: [
+    ['Who is Shared Home for?', 'Two people who share a home and want to see the same picture of it: chores, plans, dinners, shopping, savings and who owes whom.'],
+    ['Do I need to install something?', 'No. It opens in your browser. You can also add it to the home screen of your phone, where it opens full screen like any other app.'],
+    ['Does it work without a connection?', 'You can read the last data saved on your phone. To change something, you need to be online.'],
+    ['Does it move money or connect to our bank?', 'No. Savings and advances only keep count, in euros. Payments stay between you and your bank.'],
+    ['Which languages does it speak?', 'The app speaks English and French. Each device can use its own, so you don’t have to agree on one. This site is also in Spanish.'],
+  ],
+  blog: { title: 'Blog: sharing a home as a couple', description: 'Practical guides for couples on splitting chores, sharing costs, the mental load, weekly check-ins and saving together.', h1: 'Sharing a home, in practice', sub: 'Guides for couples on chores, money and the thinking behind both.', feed: 'Practical guides for couples who share a home.', crumb: 'Breadcrumb', read: '{n} minute read', updated: 'Updated {d}', toc: 'In this article', next: 'Read next' },
+  split: { h: 'Compare the three methods', p: 'Monthly amounts, after tax. The figures shown are an example.', a: 'Your income', b: 'Your partner’s income', c: 'Shared costs', th: ['Method', 'You pay', 'They pay', 'You keep', 'They keep'], half: 'Half each', income: 'By income ({p})', left: 'Equal left over', over: 'Shared costs are higher than your two incomes together.', minus: 'A minus sign means that person would pay more than they earn.', gap: 'The gap between your incomes is larger than the shared costs, so equal money left over isn’t reachable through shared costs alone.' },
+  careers: {
+    title: 'Careers', description: 'Work on Shared Home, the home app for couples. See open roles and what the work involves.', h1: 'Help two people run one home', sub: 'Shared Home turns chores, money and the talks couples put off into something you want to open.',
+    roles: 'Open roles', none: 'There are no open roles right now.', noneText: 'When there is one, it will be listed here with what the job is, where it is and how to apply.', write: 'You can still introduce yourself. Tell us what you would make better, and show something you made.', mail: 'Write to us', apply: 'Apply',
+    work: 'What the work involves', points: [
+      ['A house that means something', 'The 3D house isn’t decoration. A lit window is a finished chore and a tipped scale is a debt. Design here starts with what an object should say.'],
+      ['Code that stays light', 'The house is drawn without a 3D library, and this site is plain pages. We’d rather take something out than wait for it to load.'],
+      ['Words with a voice', 'Auguste, the majordomo, has something to say about your shopping list. Every line is rewritten for each language, so the joke survives the trip.'],
+      ['Care with a delicate subject', 'Who does more, who owes what, who is tired. The app shows it plainly and never takes sides.'],
+    ], see: 'See it for yourself',
+  },
+  footer: { line: 'The home app for two.', app: 'In the app', features: ['Chores', 'Savings', 'Advances', 'Plans', 'Shopping', 'Notes'], guides: 'Guides', site: 'Shared Home', feed: 'RSS feed', languages: 'Languages', quiet: 'This site sets no cookies and doesn’t track you.' },
+  lost: { title: 'Page not found', h1: 'There’s no room here', text: 'The address may have changed. Try the house or the blog.' },
+};

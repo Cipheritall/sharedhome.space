@@ -12,9 +12,15 @@ node build.js      # writes dist/
 
 `dist/` is plain files, so any static host can serve it.
 
+## Languages
+
+English is at `/`, French at `/fr/`, Spanish at `/es/`. Pages link to their translations for readers and for search engines. The words are in `lang/en.js`, `lang/fr.js` and `lang/es.js`, which must keep the same keys. In French, write a normal space before `: ; ? !` and inside `« »`: the build makes it non-breaking.
+
+The app itself speaks English and French. When it learns Spanish, update the questions in `lang/en.js`, `lang/fr.js` and `lang/es.js`, the screenshots (`static/img/phone-*.webp`) and `shotLang` in `lang/es.js`.
+
 ## Add an article
 
-Add a Markdown file to `posts/`. The file name becomes the address: `posts/moving-in-together.md` is served at `/blog/moving-in-together/`. Start it with:
+Add a Markdown file to `posts/en/`. The file name becomes the address: `posts/en/moving-in-together.md` is served at `/blog/moving-in-together/`. Start it with:
 
 ```
 ---
@@ -27,7 +33,13 @@ related: split-chores-fairly, mental-load
 ---
 ```
 
-`image` is one of: living-room, fireside, library, study, kitchen, pantry, terrace, entrance-hall. After a real revision, add `updated: 2027-03-01`. The sitemap, feed and blog page update on the next build.
+`image` is one of: living-room, fireside, library, study, kitchen, pantry, terrace, entrance-hall. After a real revision, add `updated: 2027-03-01`.
+
+For a translation, add a file with its own name to `posts/fr/` or `posts/es/`, and a line `key: moving-in-together` that names the English one. In links and in `related`, always use the English names, as in `/blog/mental-load/`: the build finds the right language, and stops if an article is missing there.
+
+## Careers
+
+Open roles go in `JOBS` in `config.js`. Until `CONTACT` holds an email address there, the page shows no way to write.
 
 ## Deploy on Vercel
 
@@ -44,8 +56,9 @@ The site is its own Vercel project, separate from the app's.
 
 ## Files
 
-- `config.js`: the site's address, the app's address and the name
-- `home.js`: the words and demos on the home page. `static/home.js` makes them work, `static/home.css` styles them
+- `config.js`: addresses, the name, the contact email and open roles
+- `lang/`: every word that isn't an article
+- `cards.js`: the demos on the home page. `static/home.js` makes them work, `static/home.css` styles them
 - `static/house/`: the small 3D house from the app's Today screen, copied from `../our-week/src` when that repository is next to this one. Otherwise the copy here is used. Without WebGL the page shows a picture instead
 - `posts/`: the articles
 - `static/`: styles, script, pictures and fonts (both fonts are under the SIL Open Font License)

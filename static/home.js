@@ -10,38 +10,39 @@ let house = null, saved = 900;
 // ---- what the cards do ----
 const form = id => document.querySelector(`#${id} form`), picked = id => all('.picks :checked', form(id)), label = i => i.nextElementSibling.textContent;
 const say = (id, text) => { const p = document.querySelector(`#${id} .butler`); if (p.textContent !== text) p.textContent = text; };
-const eur = n => '€' + n.toLocaleString('en-GB');
+const T = JSON.parse($('words').textContent), put = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+const eur = n => n.toLocaleString(T.locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }), pct = p => p + (T.space ? '\u00a0%' : '%');
 const DEMO = {
   chores() {
     const open = all('[name=chore]:not(:checked)', form('chores')), of = w => open.filter(i => i.dataset.who === w).length, n = open.length;
     Object.assign(state, { a: of('a'), b: of('b'), both: of('both'), cheer: !n });
-    say('chores', n > 1 ? `${n} chores. I would begin with the shortest. It gives an impression of momentum.` : n ? 'One thing left. After that, I have no further objection to the sofa.' : 'Everything is done. I have taken the liberty of being proud of you both.');
+    say('chores', n > 1 ? put(T.many, { n }) : n ? T.one : T.none);
   },
   savings() {
     const m = +form('savings').monthly.value, left = 1800 - saved, p = Math.round(saved / 18), when = new Date(); when.setDate(1); when.setMonth(when.getMonth() + Math.ceil(left / m));
     state.jar = saved / 1800;
     $('d-saved').textContent = eur(saved); $('d-month').textContent = eur(m); $('d-bar').style.width = p + '%';
-    $('d-ready').textContent = left ? `Ready in ${when.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}` : 'Ready to buy';
-    const b = form('savings').querySelector('.act'); b.disabled = !left; b.textContent = left ? `Set aside ${eur(Math.min(m, left))}` : 'All set aside';
-    say('savings', left ? `${p}% towards “New sofa”. One might almost begin to choose the colour.` : '“New sofa” is fully funded. The rest is merely a matter of taste.');
+    $('d-ready').textContent = left ? put(T.ready, { t: when.toLocaleDateString(T.locale, { month: 'long', year: 'numeric' }) }) : T.buy;
+    const b = form('savings').querySelector('.act'); b.disabled = !left; b.textContent = left ? put(T.put, { m: eur(Math.min(m, left)) }) : T.full;
+    say('savings', left ? put(T.mid, { p: pct(p) }) : T.funded);
   },
   advances() {
-    const on = picked('advances').map(i => i.value), bal = (on.includes('0') ? 70 : 0) - (on.includes('1') ? 110 : 0); state.bal = bal;
-    $('d-owes').textContent = bal > 0 ? `Nathan owes Adeline ${eur(bal)}` : bal ? `Adeline owes Nathan ${eur(-bal)}` : 'Nobody owes anything';
+    const on = picked('advances').map(i => i.value), bal = (on.includes('0') ? 70 : 0) - (on.includes('1') ? 110 : 0), m = eur(Math.abs(bal)); state.bal = bal;
+    $('d-owes').textContent = bal ? put(T.owes, bal > 0 ? { a: 'Nathan', b: 'Adeline', m } : { a: 'Adeline', b: 'Nathan', m }) : T.even;
     form('advances').querySelector('.act').disabled = !bal;
-    say('advances', bal > 0 ? `${eur(bal)} are due from Nathan. A gentle word usually suffices. I can also cough.` : bal ? `${eur(-bal)} to return to Nathan. Elegance lies in doing it before being asked.` : 'The accounts balance perfectly. I looked for a mistake, out of respect.');
+    say('advances', bal ? put(bal > 0 ? T.owed : T.owe, { m, o: 'Nathan' }) : T.balanced);
   },
   plans() {
     const on = picked('plans'); state.plans = on.map(() => 'both');
-    say('plans', on.length ? `Today, “${label(on.at(-1))}”. The house will manage without you. It always says so, at least.` : 'Nothing in the diary. The pool is at twenty-eight degrees. Draw your own conclusions.');
+    say('plans', on.length ? put(T.plan, { t: label(on.at(-1)) }) : T.noPlan);
   },
   shopping() {
-    const on = picked('shopping'); state.items = on.length;
-    say('shopping', on.length > 4 ? `${on.length} items. That is no longer shopping, that is logistics.` : on.length ? `${on.length} to buy, including “${label(on[0])}”. The cellar, I am pleased to say, wants for nothing.` : 'The pantry is complete. I went in twice, simply to look at it.');
+    const on = picked('shopping'), n = on.length; state.items = n;
+    say('shopping', n > 4 ? put(T.lots, { n }) : n ? put(T.some, { n, t: label(on[0]) }) : T.bought);
   },
   notes() {
     const on = picked('notes'); state.mail = on.length > 0;
-    if (on.length) say('notes', 'Your note is in the letterbox. The seal is intact. My curiosity, less so.');
+    if (on.length) say('notes', T.note);
   },
 };
 const DO = { save() { saved = Math.min(1800, saved + +form('savings').monthly.value); }, settle() { picked('advances').forEach(i => { i.checked = false; }); } };
@@ -85,12 +86,13 @@ const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, BAG 
 function push() {
   if (!house) return;
   const s = state, tag = (key, html, name, cls = '') => ({ key, html, attrs: { type: 'button', 'data-key': key, 'aria-label': name, class: cls } });
-  const tags = [tag('a', `<i></i>Adeline <b>${s.a}</b>`, `Adeline, chores left: ${s.a}`, 'a'), tag('b', `<i></i>Nathan <b>${s.b}</b>`, `Nathan, chores left: ${s.b}`, 'b'), tag('jar', `<b>${Math.round(s.jar * 100)} %</b>`, 'Savings')];
-  if (s.both) tags.push(tag('both', `<i></i>Either <b>${s.both}</b>`, `Either of you, chores left: ${s.both}`));
-  if (s.items) tags.push(tag('basket', `${BAG}<b>${s.items}</b>`, `To buy: ${s.items}`));
-  if (s.bal) tags.push(tag('scale', `<b>${eur(Math.abs(s.bal))}</b>`, 'Advances'));
-  if (s.plans.length) tags.push(tag('plans', `${CAL}<b>${s.plans.length}</b>`, `Plans today: ${s.plans.length}`));
-  if (s.mail) tags.push(tag('mail', HEART, 'A note'));
+  const who = (k, name, cls) => tag(k, `<i></i>${name} <b>${s[k]}</b>`, put(T.left, { t: name, n: s[k] }), cls);
+  const tags = [who('a', 'Adeline', 'a'), who('b', 'Nathan', 'b'), tag('jar', `<b>${pct(Math.round(s.jar * 100))}</b>`, T.savings)];
+  if (s.both) tags.push(who('both', T.either));
+  if (s.items) tags.push(tag('basket', `${BAG}<b>${s.items}</b>`, put(T.toBuy, { n: s.items })));
+  if (s.bal) tags.push(tag('scale', `<b>${eur(Math.abs(s.bal))}</b>`, T.advances));
+  if (s.plans.length) tags.push(tag('plans', `${CAL}<b>${s.plans.length}</b>`, put(T.plans, { n: s.plans.length })));
+  if (s.mail) tags.push(tag('mail', HEART, T.aNote));
   house.update({ ...s, time: day > 0.5 ? 'day' : 'night' }, tags);
 }
 function open() {
