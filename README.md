@@ -69,6 +69,7 @@ The site is its own Vercel project, separate from the app's.
 - `cards.js`: the demos under the 3D house. `static/demo.js` makes them work, `static/home.css` styles them
 - The 3D house has its own page (`/house/`, `/fr/maison/`, `/es/casa/`). Keep it off the home page: it blocks a phone for seconds. The home page shows a picture
 - `static/house/`: the small 3D house from the app's Today screen, copied from `../our-week/src` when that repository is next to this one. Otherwise the copy here is used. Without WebGL the page shows a picture instead
+- `static/img/phone-*.webp`: the app’s screens, in English and French (`-fr`): today, meals, shopping, checkin and tracking. Take them again when those screens change
 - `posts/`: the articles
 - `pictures/`: draws the article pictures. The careers page has its own, `desk`, without people because its title sits on it. `scenes.js` says who stands where, and where the camera is
 - `static/`: styles, script, pictures and fonts (both fonts are under the SIL Open Font License)

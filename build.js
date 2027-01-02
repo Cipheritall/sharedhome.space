@@ -129,7 +129,8 @@ const cta = L => `<section class="end"><div class="w"><h2>${L.home.last}</h2><p>
 
 // ---- pages ----
 const HOME = everywhere(L => L.base), BLOG = everywhere(L => `${L.base}blog/`), CAREERS = everywhere(L => `${L.base}${L.careersPath}/`), HOUSE = everywhere(L => `${L.base}${L.house.slug}/`);
-const IDS = ['chores', 'savings', 'advances', 'plans', 'shopping', 'notes'];
+const IDS = ['chores', 'meals', 'savings', 'advances', 'plans', 'shopping', 'shops', 'notes', 'checkin'];
+const HOME_DAY = '2027-01-02'; // when the home page last changed, for the sitemap
 
 const NIGHTS = '/img/house-night-800.webp 800w, /img/house-night.webp 1600w', WIDE = '(max-width:1100px) 100vw, 1100px';
 function home(L) {
@@ -142,6 +143,7 @@ function home(L) {
     body: `<div class="front"><section class="hero"><div class="w"><h1>${H.h1}</h1><p>${H.sub}</p><a class="btn big" href="${APP}">${L.nav.open}</a></div>
 <a class="model still" href="${HOUSE[L.code]}"><img src="/img/house-night.webp" srcset="${NIGHTS}" sizes="${WIDE}" width="1600" height="720" alt="${esc(H.poster)}" fetchpriority="high"><span>${L.house.see}</span></a></section>
 <section class="w keeps"><h2>${L.features.h}</h2><dl>${L.features.items.map(([t, d], i) => `<div id="${IDS[i]}"><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section></div>
+<section class="table w"><div><h2>${H.meals}</h2><p>${H.mealsText}</p><dl>${H.mealsPoints.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div><div class="duo">${['meals', 'shopping'].map(n => `<img src="/img/${shot(n)}.webp" width="640" height="1385" alt="${esc(H.shots[n])}" loading="lazy">`).join('')}</div></section>
 <section class="phones"><div class="w"><h2>${H.phones}</h2><p>${H.phonesText}</p></div><div class="trio">${['checkin', 'today', 'tracking'].map(n => `<img src="/img/${shot(n)}.webp" width="640" height="1385" alt="${esc(H.shots[n])}" loading="lazy">`).join('')}</div></section>
 <section class="reads w"><h2>${H.blog}</h2><div class="split"><a class="first" href="${lead.url}">${pic(lead.image, '', '(max-width:900px) 100vw, 640px')}<h3>${esc(lead.title)}</h3><p>${esc(lead.description)}</p></a><div>${['mental-load', 'split-expenses-different-incomes', 'weekly-check-in', 'chore-list-for-couples'].map(k => row(find(L, k))).join('')}<a class="all" href="${L.base}blog/">${H.all}</a></div></div></section>
 <section class="faq w" id="questions"><h2>${H.faq}</h2><div>${L.faq.map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
@@ -217,7 +219,8 @@ for (const L of LANGS) {
   for (const p of POSTS[L.code]) save(p.url, article(L, p));
   save(`${L.base}feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${NAME}, ${L.nav.blog}</title><link>${SITE}${BLOG[L.code]}</link><description>${esc(L.blog.feed)}</description><language>${L.code}</language><atom:link href="${SITE}${L.base}feed.xml" rel="self" type="application/rss+xml"/>\n${POSTS[L.code].map(p => `<item><title>${esc(p.title)}</title><link>${SITE}${p.url}</link><guid>${SITE}${p.url}</guid><pubDate>${new Date(p.date + 'T08:00:00Z').toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 }
-for (const u of [HOME, HOUSE, BLOG, CAREERS]) entry(u, latest);
+entry(HOME, [latest, HOME_DAY].sort().at(-1));
+for (const u of [HOUSE, BLOG, CAREERS]) entry(u, latest);
 for (const set of LEGAL) entry(everywhere(L => set[L.code].url), set.en.date);
 for (const k of new Set(all.map(p => p.key))) entry(everywhere(L => POSTS[L.code].find(p => p.key === k)?.url), all.filter(p => p.key === k).map(p => p.updated || p.date).sort().at(-1));
 save('/404.html', page(en, { urls: { en: '/404.html' }, index: false, title: `${en.lost.title} | ${NAME}`, description: en.lost.text, body: `<div class="w blog">${LANGS.map((L, i) => `<section lang="${L.code}" class="lost">${i ? `<h2>${L.lost.h1}</h2>` : `<h1>${L.lost.h1}</h1>`}<p class="intro">${tidy(L, L.lost.text)}</p><p><a href="${L.base}">${NAME}</a>, <a href="${L.base}blog/">${L.nav.blog}</a></p></section>`).join('')}</div>` }));
